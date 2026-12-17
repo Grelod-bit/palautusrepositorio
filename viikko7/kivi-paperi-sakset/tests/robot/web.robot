@@ -44,6 +44,11 @@ Player-vs-player Game Ends When A Player Wins Five Rounds
     END
     Page Text Should Be    css=[data-testid="game-result"]    Peli päättyi! Pelaaja 1 voitti.
     Wait For Elements State    css=[data-testid="move-k"]    disabled
+    Sleep    2s
+    Wait For Elements State    css=#menu-screen    hidden    timeout=100ms
+    Page Text Should Be    css=[data-testid="game-result"]    Peli päättyi! Pelaaja 1 voitti.
+    Wait For Elements State    css=#menu-screen    visible    timeout=3s
+    Page Text Should Be    css=[data-testid="mode-pvp"] strong    Pelaa kahdestaan
 
 Basic AI Game Shows Its Move And Allows Returning To Menu
     Click    css=[data-testid="mode-basic"]

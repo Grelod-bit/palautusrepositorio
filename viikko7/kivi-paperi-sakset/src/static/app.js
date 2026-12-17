@@ -21,6 +21,7 @@ let activeGameId = null;
 let activeMode = null;
 let firstPlayerMove = null;
 let gameFinished = false;
+let returnToMenuTimer = null;
 
 async function requestJson(url, options = {}) {
     const response = await fetch(url, {
@@ -44,7 +45,15 @@ function clearError() {
     errorMessage.hidden = true;
 }
 
+function cancelReturnToMenuTimer() {
+    if (returnToMenuTimer !== null) {
+        clearTimeout(returnToMenuTimer);
+        returnToMenuTimer = null;
+    }
+}
+
 function showMenu() {
+    cancelReturnToMenuTimer();
     activeGameId = null;
     activeMode = null;
     firstPlayerMove = null;
@@ -55,6 +64,7 @@ function showMenu() {
 }
 
 async function startGame(mode) {
+    cancelReturnToMenuTimer();
     clearError();
     try {
         const game = await requestJson("/api/games", {
@@ -111,6 +121,10 @@ async function submitRound(playerMove, secondPlayerMove = null) {
                 : games[activeMode].secondPlayer;
             gameResult.textContent = `Peli päättyi! ${winner} voitti.`;
             gameResult.hidden = false;
+            returnToMenuTimer = setTimeout(() => {
+                returnToMenuTimer = null;
+                returnToMenu();
+            }, 3000);
         } else {
             turnPrompt.textContent = activeMode === "pvp"
                 ? "Pelaaja 1 valitsee siirron"
@@ -147,6 +161,7 @@ async function selectMove(move) {
 }
 
 async function returnToMenu() {
+    cancelReturnToMenuTimer();
     if (activeGameId) {
         try {
             await requestJson(`/api/games/${activeGameId}`, { method: "DELETE" });
