@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fi">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#f5f2e9">
+        <title>Kivi, paperi, sakset</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+        <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+    </head>
+    <body>
+        <main class="app-shell">
+            <header class="topbar">
+                <a class="wordmark" href="/" aria-label="Kivi, paperi, sakset - etusivu">
+                    <span class="wordmark-icon" aria-hidden="true">✦</span>
+                    <span>KPS <span class="wordmark-light">/ PELI</span></span>
+                </a>
+            </header>
+
+            <section id="menu-screen" class="screen menu-screen" aria-labelledby="main-title">
+                <h1 id="main-title">Kivi, paperi, <span>sakset</span></h1>
+                <p class="intro">Valitse vastustaja ja anna pelin alkaa.</p>
+
+                <div class="mode-list">
+                    <button class="mode-card" type="button" data-testid="mode-pvp" data-mode="pvp">
+                        <span class="mode-icon" aria-hidden="true">♟</span>
+                        <span class="mode-copy">
+                            <strong>Pelaa kahdestaan</strong>
+                            <small>Ihminen vastaan ihminen</small>
+                        </span>
+                        <span class="mode-arrow" aria-hidden="true">↗</span>
+                    </button>
+                    <button class="mode-card" type="button" data-testid="mode-basic" data-mode="basic">
+                        <span class="mode-icon" aria-hidden="true">◉</span>
+                        <span class="mode-copy">
+                            <strong>Pelaa perus-tekoälyä vastaan</strong>
+                            <small>Ennakoitava vastustaja</small>
+                        </span>
+                        <span class="mode-arrow" aria-hidden="true">↗</span>
+                    </button>
+                    <button class="mode-card" type="button" data-testid="mode-improved" data-mode="improved">
+                        <span class="mode-icon" aria-hidden="true">✳</span>
+                        <span class="mode-copy">
+                            <strong>Pelaa parannettua tekoälyä vastaan</strong>
+                            <small>Muistaa aiemmat siirtosi</small>
+                        </span>
+                        <span class="mode-arrow" aria-hidden="true">↗</span>
+                    </button>
+                </div>
+                <p class="menu-footnote">Kivi voittaa sakset · paperi voittaa kiven · sakset voittaa paperin</p>
+            </section>
+
+            <section id="game-screen" class="screen game-screen" aria-labelledby="game-title" hidden>
+                <button class="back-button" type="button" data-testid="back-to-menu">
+                    <span aria-hidden="true">←</span> Valikkoon
+                </button>
+                <div class="game-heading">
+                    <p class="eyebrow">NYKYINEN PELI</p>
+                    <h2 id="game-title"></h2>
+                </div>
+
+                <section class="play-panel" aria-live="polite">
+                    <p id="turn-prompt" class="turn-prompt" data-testid="turn-prompt"></p>
+                    <div class="move-list" aria-label="Valitse siirto">
+                        <button class="move-button" type="button" data-testid="move-k" data-move="k">
+                            <span class="move-emoji" aria-hidden="true">✊</span>
+                            <span>Kivi</span>
+                        </button>
+                        <button class="move-button" type="button" data-testid="move-p" data-move="p">
+                            <span class="move-emoji" aria-hidden="true">✋</span>
+                            <span>Paperi</span>
+                        </button>
+                        <button class="move-button" type="button" data-testid="move-s" data-move="s">
+                            <span class="move-emoji" aria-hidden="true">✌️</span>
+                            <span>Sakset</span>
+                        </button>
+                    </div>
+                    <p id="game-result" class="game-result" data-testid="game-result" role="status" hidden></p>
+                </section>
+
+                <section class="score-panel" aria-label="Pelitilanne">
+                    <div class="score-side">
+                        <span id="player-one-label" class="score-label">Pelaaja 1</span>
+                        <strong data-testid="score-player-one">0</strong>
+                    </div>
+                    <span class="score-divider" aria-hidden="true">:</span>
+                    <div class="score-side">
+                        <span id="player-two-label" class="score-label">Pelaaja 2</span>
+                        <strong data-testid="score-player-two">0</strong>
+                    </div>
+                    <div class="draws">
+                        Tasapelit <strong data-testid="draw-count">0</strong>
+                    </div>
+                </section>
+
+                <p class="opponent-summary">
+                    Vastustajan viimeisin siirto:
+                    <strong data-testid="opponent-move">—</strong>
+                </p>
+            </section>
+
+            <p id="error-message" class="error-message global-error" role="alert" hidden></p>
+
+            <footer class="page-footer">
+                <span>KIVI · PAPERI · SAKSET</span>
+            </footer>
+        </main>
+    </body>
+</html>

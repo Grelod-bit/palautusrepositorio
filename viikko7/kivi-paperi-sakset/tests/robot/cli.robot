@@ -14,6 +14,11 @@ Player-vs-player Mode Records Wins And Draws
     Should Contain    ${output}    Tasapelit: 1
     Should Contain    ${output}    Kiitos!
 
+Player-vs-player Game Ends At Five Wins
+    ${output}=    Run Game With Inputs    a    p    k    p    k    p    k    p    k    p    k    q
+    Should Contain    ${output}    Pelitilanne: 5 - 0
+    Should Contain    ${output}    Pelaaja 1 voitti!
+
 Basic AI Cycles Through Its Moves
     ${output}=    Run Game With Inputs    b    k    p    s    x    q
     Should Contain    ${output}    Tietokone valitsi: p

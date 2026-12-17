@@ -6,7 +6,8 @@ class KPSTekoaly(KiviPaperiSakset):
     def __init__(self):
         self._tekoaly = Tekoaly()
 
-    def _toisen_siirto(self, ensimmaisen_siirto):
+    def _toisen_siirto(self, ensimmaisen_siirto, tulosta=True):
         tekoalyn_siirto = self._tekoaly.anna_siirto()
-        print(f"Tietokone valitsi: {tekoalyn_siirto}")
+        if tulosta:
+            print(f"Tietokone valitsi: {tekoalyn_siirto}")
         return tekoalyn_siirto
