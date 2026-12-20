@@ -6,6 +6,9 @@ Suite Teardown    Stop Web App
 Test Setup    Open App Page
 Test Teardown    Close Browser
 
+*** Variables ***
+${APP_URL}=    http://127.0.0.1:8000
+
 *** Test Cases ***
 Landing Page Offers All Game Modes
     Page Text Should Be    css=h1    Kivi, paperi, sakset
@@ -114,6 +117,7 @@ Improved AI Game Ends After Three Consecutive Wins
     Page Text Should Be    css=[data-testid="draw-count"]    2
     Page Text Should Be    css=[data-testid="game-result"]    Peli päättyi! Parannettu tekoäly voitti.
     Wait For Elements State    css=[data-testid="move-k"]    disabled
+
 
 *** Keywords ***
 Page Text Should Be

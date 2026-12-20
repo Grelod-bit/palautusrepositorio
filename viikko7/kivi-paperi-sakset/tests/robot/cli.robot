@@ -32,3 +32,19 @@ Improved AI Uses The Recorded Move History
     Should Contain    ${output}    Tietokone valitsi: s
     Should Contain    ${output}    Pelitilanne: 2 - 1
     Should Contain    ${output}    Tasapelit: 1
+
+Improved AI Tied Top Counters Return Rock
+    ${move}=    Improved Ai Tied K And S Move
+    Should Be Equal    ${move}    k
+
+Unknown Game Round Returns Not Found
+    ${status}=    Unknown Game Round Status
+    Should Be Equal As Integers    ${status}    404
+
+Deleted Game Round Returns Not Found
+    ${status}=    Deleted Game Round Status
+    Should Be Equal As Integers    ${status}    404
+
+Expired Game Round Returns Not Found
+    ${status}=    Expired Game Round Status
+    Should Be Equal As Integers    ${status}    404

@@ -25,7 +25,7 @@ class TekoalyParannettu:
         p = 0
         s = 0
 
-        for i in range(0, self._vapaa_muisti_indeksi - 1):
+        for i in range(self._vapaa_muisti_indeksi - 1):
             if viimeisin_siirto == self._muisti[i]:
                 seuraava = self._muisti[i + 1]
 
@@ -40,9 +40,9 @@ class TekoalyParannettu:
         # - jos kiviä eniten, annetaan aina paperi
         # - jos papereita eniten, annetaan aina sakset
         # muulloin annetaan aina kivi
-        if k > p or k > s:
+        if k > p and k > s:
             return "p"
-        elif p > k or p > s:
+        elif p > k and p > s:
             return "s"
         else:
             return "k"

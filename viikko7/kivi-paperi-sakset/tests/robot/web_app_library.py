@@ -1,12 +1,12 @@
+import json
 import os
 import socket
 import subprocess
 import sys
 import time
 from pathlib import Path
-from urllib.error import URLError
-from urllib.request import urlopen
-
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 _process = None
@@ -43,11 +43,28 @@ def start_web_app():
             with urlopen(url, timeout=0.25) as response:
                 if response.status == 200:
                     return url
-        except (URLError, TimeoutError):
+        except URLError, TimeoutError:
             time.sleep(0.1)
 
     stop_web_app()
     raise RuntimeError(f"Web app did not become ready at {url}")
+
+
+def api_request(url, method, payload=None):
+    data = None if payload is None else json.dumps(payload).encode("utf-8")
+    request = Request(
+        url,
+        data=data,
+        method=method,
+        headers={"Content-Type": "application/json"},
+    )
+    try:
+        with urlopen(request, timeout=2) as response:
+            body = response.read()
+            return response.status, json.loads(body) if body else {}
+    except HTTPError as error:
+        body = error.read()
+        return error.code, json.loads(body) if body else {}
 
 
 def stop_web_app():
