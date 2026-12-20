@@ -62,7 +62,7 @@ def play_round(game_id):
     game_over = game.peli_paattynyt(judge)
     winner = None
     if game_over:
-        winner = "player" if judge.ekan_pisteet >= 5 else "opponent"
+        winner = "player" if game.voittajan_nimi(judge) == "Pelaaja 1" else "opponent"
 
     return jsonify(
         player_move=player_move,

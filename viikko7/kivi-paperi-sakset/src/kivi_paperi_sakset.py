@@ -2,6 +2,9 @@ from tuomari import Tuomari
 
 
 class KiviPaperiSakset:
+    VOITTOON_TARVITTAVAT_VOITOT = 3
+    TARVITTAVAT_PERAKKAISET_VOITOT = 2
+
     @staticmethod
     def luo_peli(tyyppi):
         from kps_parempi_tekoaly import KPSParempiTekoaly
@@ -58,12 +61,20 @@ class KiviPaperiSakset:
         return tokan_siirto
 
     def peli_paattynyt(self, tuomari):
-        return tuomari.ekan_pisteet >= 5 or tuomari.tokan_pisteet >= 5
+        return self.voittajan_nimi(tuomari) is not None
 
     def voittajan_nimi(self, tuomari):
-        if tuomari.ekan_pisteet >= 5:
+        if (
+            tuomari.ekan_pisteet >= self.VOITTOON_TARVITTAVAT_VOITOT
+            and tuomari.ekan_perakkaiset_voitot
+            >= self.TARVITTAVAT_PERAKKAISET_VOITOT
+        ):
             return "Pelaaja 1"
-        if tuomari.tokan_pisteet >= 5:
+        if (
+            tuomari.tokan_pisteet >= self.VOITTOON_TARVITTAVAT_VOITOT
+            and tuomari.tokan_perakkaiset_voitot
+            >= self.TARVITTAVAT_PERAKKAISET_VOITOT
+        ):
             return "Pelaaja 2"
         return None
 
